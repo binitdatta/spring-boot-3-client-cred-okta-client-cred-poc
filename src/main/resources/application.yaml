@@ -1,0 +1,26 @@
+server:
+  port: 8233
+
+#broker:
+#  okta:
+#    issuerBaseUrl: "https://integrator-4190545.okta.com"   # e.g. https://dev-123456.okta.com
+#    authServerId: "default"                   # or your AS id
+#  keycloak:
+#    baseUrl: "http://localhost"       # e.g. https://kc.example.com
+#    realm: "maactive"
+#  http:
+#    timeoutSeconds: 10
+
+broker:
+  okta:
+    issuerBaseUrl: "https://integrator-4190545.okta.com"
+    authServerId: "default"
+    clientId: "0oaz4h8ojvm5lwVdJ697"
+    clientSecret: "${OKTA_CLIENT_SECRET}"
+  keycloak:
+    baseUrl: "http://localhost:8080"
+    realm: "maactive"
+    clientId: "okta_client"
+    clientSecret: "${KEYCLOAK_CLIENT_SECRET}"
+  http:
+    timeoutSeconds: 10

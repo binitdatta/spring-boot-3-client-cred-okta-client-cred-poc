@@ -1,0 +1,3 @@
+spring:
+  application:
+    name: spring-boot-3-client-cred-okta-client-cred-poc

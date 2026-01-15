@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Token Broker UI</title>
+    <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    .card { max-width: 980px; border: 1px solid #ddd; border-radius: 10px; padding: 16px; }
+    .row { display: flex; gap: 12px; align-items: center; }
+    input[type="text"] { width: 520px; padding: 8px; }
+    button { padding: 8px 14px; cursor: pointer; }
+    .error { color: #b00020; margin-top: 12px; white-space: pre-wrap; }
+    pre { background: #f7f7f7; padding: 12px; border-radius: 8px; overflow: auto; }
+    .hint { color: #666; font-size: 0.9em; margin-top: 6px; }
+  </style>
+</head>
+<body>
+<div class="card">
+    <h2>Token Broker UI Test</h2>
+
+    <form method="post" th:action="@{/ui/token}">
+        <div class="row">
+            <label for="scope"><b>Scope</b></label>
+            <input id="scope" name="scope" type="text" th:value="${scope}" placeholder="kc.bridge" />
+            <button type="submit">Get Token</button>
+        </div>
+        <div class="hint">
+            Calls Okta /token with scope, then calls Keycloak /token and prints the Keycloak token JSON.
+        </div>
+    </form>
+
+    <div th:if="${error != ''}" class="error">
+        <b>Error:</b>
+        <div th:text="${error}"></div>
+    </div>
+
+    <div th:if="${resultJson != ''}">
+        <h3>Keycloak Token Result</h3>
+        <pre th:text="${resultJson}"></pre>
+    </div>
+</div>
+</body>
+</html>
